@@ -1,0 +1,34 @@
+let workouts = JSON.parse(localStorage.getItem("workouts")) || [];
+
+function showWorkouts() {
+  const list = document.getElementById("list");
+  list.innerHTML = "";
+
+  workouts.forEach((workout) => {
+    const li = document.createElement("li");
+    li.textContent = `${workout.exercise} - ${workout.weight} kg x ${workout.reps} reps`;
+    list.appendChild(li);
+  });
+}
+
+function addWorkout() {
+  const exercise = document.getElementById("exercise").value;
+  const weight = document.getElementById("weight").value;
+  const reps = document.getElementById("reps").value;
+
+  if (!exercise || !weight || !reps) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  workouts.push({ exercise, weight, reps });
+  localStorage.setItem("workouts", JSON.stringify(workouts));
+
+  document.getElementById("exercise").value = "";
+  document.getElementById("weight").value = "";
+  document.getElementById("reps").value = "";
+
+  showWorkouts();
+}
+
+showWorkouts();
